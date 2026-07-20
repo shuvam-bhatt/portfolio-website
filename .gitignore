@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+.env.local
+*.env
+*.pem
+*.key
+
+# OS / System files
+.DS_Store
+Thumbs.db
+
+# Logs & Temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tmp/
+.temp/
+
+# IDE & Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build & Dependency folders (if any added in future)
+node_modules/
+dist/
+build/

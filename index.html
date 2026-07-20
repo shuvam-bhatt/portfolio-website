@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>shuvam@kali: ~ — Shuvam Bhatt Portfolio</title>
+    <meta name="description" content="Shuvam Bhatt — B.Tech CSE (Cyber Security) '27. Full-Stack Developer, AI Engineer & Security Researcher." />
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Boot Splash -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-content">
+            <p class="boot-line" style="--delay:0">BIOS POST... <span class="text-green">OK</span></p>
+            <p class="boot-line" style="--delay:1">Loading kernel 6.6.9-amd64...</p>
+            <p class="boot-line" style="--delay:2">Mounting /dev/sda1... <span class="text-green">OK</span></p>
+            <p class="boot-line" style="--delay:3">Starting SHUVAM_OS v5.1...</p>
+            <p class="boot-line" style="--delay:4">Initializing Shuvam Bhatt Cybersecurity Interface...</p>
+            <div class="boot-line boot-bar-wrap" style="--delay:5">
+                <div class="boot-bar" id="boot-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminal -->
+    <div id="terminal" class="terminal-window hidden">
+
+        <!-- Header -->
+        <div class="terminal-header">
+            <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <div class="terminal-title">shuvam@kali: ~</div>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="terminal-content" id="terminal-content">
+
+            <!-- neofetch -->
+            <section class="sec" id="sec-neofetch">
+                <div class="prompt">
+                    <div class="pl-top"><span class="ku">┌──(</span><span class="kp">shuvam㉿kali</span><span class="ku">)-[</span><span class="kd">~</span><span class="ku">]</span></div>
+                    <div class="pl-bot"><span class="ku">└─</span><span class="kp">$</span><span class="cmd" data-cmd="neofetch"></span></div>
+                </div>
+                <div class="neofetch fade-up">
+                    <div class="ascii-frame-wrap">
+                        <img src="assets/image.png" alt="ASCII self-portrait of Shuvam Bhatt" class="ascii-img" />
+                    </div>
+                    <div class="sysinfo">
+                        <div class="si-head"><span class="text-blue">shuvam</span><span class="text-white">@</span><span class="text-blue">kali</span></div>
+                        <div class="si-sep">-------------------</div>
+                        <div class="si-grid">
+                            <span class="si-k">OS:</span><span>Kali Linux 2024.1 x86_64</span>
+                            <span class="si-k">Host:</span><span>Shuvam Bhatt (B.Tech CSE - Cyber Security '27)</span>
+                            <span class="si-k">Degree:</span><span>B.Tech CSE (Cyber Security) 2023–2027</span>
+                            <span class="si-k">CGPA / Academics:</span><span>8.00 CGPA | 12th: 90.4% | 10th: 93%</span>
+                            <span class="si-k">Certifications:</span><span>Google Cybersecurity Certificate (Coursera)</span>
+                            <span class="si-k">Uptime:</span><span id="uptime">14,208 hours, 45 mins</span>
+                            <span class="si-k">Leadership:</span><span>President @ Nazariya | Hackathon Organizer</span>
+                            <span class="si-k">Shell:</span><span>zsh 5.9</span>
+                            <span class="si-k">Core Focus:</span><span>Encrypted Comms, AI Agents, Uptime Systems</span>
+                        </div>
+                        <div class="cblocks">
+                            <i style="background:#000"></i><i style="background:#dc2626"></i>
+                            <i style="background:#16a34a"></i><i style="background:#ca8a04"></i>
+                            <i style="background:#2563eb"></i><i style="background:#9333ea"></i>
+                            <i style="background:#0891b2"></i><i style="background:#e5e7eb"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- lsmod -->
+            <section class="sec" id="sec-lsmod">
+                <div class="prompt">
+                    <div class="pl-top"><span class="ku">┌──(</span><span class="kp">shuvam㉿kali</span><span class="ku">)-[</span><span class="kd">~</span><span class="ku">]</span></div>
+                    <div class="pl-bot"><span class="ku">└─</span><span class="kp">$</span><span class="cmd" data-cmd="lsmod | grep skills"></span></div>
+                </div>
+                <div class="fade-up">
+                    <div class="lsmod-hdr">Module Name             Category        Tech Stack / Focus</div>
+                    <div class="lsmod-list">
+                        <div class="lsmod-row hover-glow"><span class="ln">python3</span><span class="ls text-yellow">Languages</span><span class="ld">LLMs, RAG, ReAct, PySide6, Automation</span></div>
+                        <div class="lsmod-row hover-glow"><span class="ln">flutter_dart</span><span class="ls text-yellow">Frameworks</span><span class="ld">Secure Comms, IREPS App, Cross-Platform UI</span></div>
+                        <div class="lsmod-row hover-glow"><span class="ln">cpp_java</span><span class="ls text-yellow">Languages</span><span class="ld">Data Structures, Algorithms, OOP Systems</span></div>
+                        <div class="lsmod-row hover-glow"><span class="ln">web_fullstack</span><span class="ls text-yellow">Frontend/Node</span><span class="ld">Vue 3, React, Node.js, Tailwind CSS</span></div>
+                        <div class="lsmod-row hover-glow"><span class="ln">databases</span><span class="ls text-yellow">Data/Tools</span><span class="ld">PostgreSQL, Supabase, MongoDB, MySQL, Git</span></div>
+                        <div class="lsmod-row hover-glow"><span class="ln">cyber_security</span><span class="ls text-yellow">Domain</span><span class="ld">AES-256, OAuth 2.0, REST APIs, Security Audit</span></div>
+                    </div>
+                    <div class="status flicker">[*] System modules & technical competencies initialized.</div>
+                </div>
+            </section>
+
+            <!-- experience -->
+            <section class="sec" id="sec-experience">
+                <div class="prompt">
+                    <div class="pl-top"><span class="ku">┌──(</span><span class="kp">shuvam㉿kali</span><span class="ku">)-[</span><span class="kd">~/experience</span><span class="ku">]</span></div>
+                    <div class="pl-bot"><span class="ku">└─</span><span class="kp">$</span><span class="cmd" data-cmd="cat /var/log/internships.json | jq"></span></div>
+                </div>
+                <div class="fade-up">
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <span class="exp-role">Trainee – IREPS Mobile App UI Development</span>
+                            <span class="exp-date">Jun 2025 – Jul 2025</span>
+                        </div>
+                        <div class="exp-company text-blue">Centre for Railway Information Systems (CRIS), New Delhi</div>
+                        <ul class="exp-bullets">
+                            <li>Developed and enhanced the IREPS mobile application UI using Flutter.</li>
+                            <li>Integrated frontend components with secure backend REST APIs for railway e-procurement.</li>
+                            <li>Improved overall usability, cross-device layout consistency, and UI responsiveness.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- projects -->
+            <section class="sec" id="sec-projects">
+                <div class="prompt">
+                    <div class="pl-top"><span class="ku">┌──(</span><span class="kp">shuvam㉿kali</span><span class="ku">)-[</span><span class="kd">~/payloads</span><span class="ku">]</span></div>
+                    <div class="pl-bot"><span class="ku">└─</span><span class="kp">$</span><span class="cmd" data-cmd="ls -la ~/payloads --color=auto"></span></div>
+                </div>
+                <div class="proj-grid fade-up">
+                    
+                    <!-- Project 1 -->
+                    <div class="project-card">
+                        <div class="pc-top">
+                            <span class="pc-title text-green">tahska_z</span>
+                            <span class="pc-badge">Jan 2026 – Present</span>
+                        </div>
+                        <div class="pc-subtitle">Secure Encrypted Communication Platform</div>
+                        <p class="pc-desc">Role-based encrypted messaging platform with real-time communication, AES-256 encryption, secure file sharing, and active screenshot/copy-paste prevention to eliminate data leakage.</p>
+                        <div class="pc-tech">
+                            <span>Flutter</span><span>Supabase</span><span>AES-256</span><span>Security</span>
+                        </div>
+                        <div class="pc-links">
+                            <a href="https://github.com/shuvam-bhatt/tahska_z" target="_blank" rel="noopener" class="plink-btn">[ DEMO / REPO ↗ ]</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card">
+                        <div class="pc-top">
+                            <span class="pc-title text-green">sentinel</span>
+                            <span class="pc-badge">Aug 2025 – Dec 2025</span>
+                        </div>
+                        <div class="pc-subtitle">Real-Time Uptime Monitoring System</div>
+                        <p class="pc-desc">Uptime monitoring platform for HTTP/HTTPS endpoints with response-time analytics, serverless Edge Functions for automated email/browser alerts, and Google OAuth integration.</p>
+                        <div class="pc-tech">
+                            <span>Vue 3</span><span>Supabase</span><span>PostgreSQL</span><span>Serverless</span><span>Tailwind</span>
+                        </div>
+                        <div class="pc-links">
+                            <a href="https://github.com/shuvam-bhatt/SENTINEL-Uptime-Monitoring-System" target="_blank" rel="noopener" class="plink-btn">[ DEMO / REPO ↗ ]</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card">
+                        <div class="pc-top">
+                            <span class="pc-title text-green">anton</span>
+                            <span class="pc-badge">Mar 2025 – Aug 2025</span>
+                        </div>
+                        <div class="pc-subtitle">Compound AI Agent System</div>
+                        <p class="pc-desc">Multimodal desktop AI agent combining Gemini 2.0 with ReAct reasoning, RAG web retrieval, custom tools (file system, web search, database), PySide6 UI, and Vosk voice recognition.</p>
+                        <div class="pc-tech">
+                            <span>Gemini 2.0</span><span>Python</span><span>PySide6</span><span>ReAct</span><span>RAG</span><span>Vosk</span>
+                        </div>
+                        <div class="pc-links">
+                            <a href="https://github.com/shuvam-bhatt/anton" target="_blank" rel="noopener" class="plink-btn">[ DEMO / REPO ↗ ]</a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- intel report & links -->
+            <section class="sec" id="sec-stats">
+                <div class="prompt">
+                    <div class="pl-top"><span class="ku">┌──(</span><span class="kp">shuvam㉿kali</span><span class="ku">)-[</span><span class="kd">~</span><span class="ku">]</span></div>
+                    <div class="pl-bot"><span class="ku">└─</span><span class="kp">$</span><span class="cmd" data-cmd="cat /var/log/intelligence_report.json | jq"></span></div>
+                </div>
+                <div class="stats-grid fade-up">
+                    
+                    <a href="https://github.com/shuvam-bhatt" target="_blank" rel="noopener" class="stat-card clickable-card">
+                        <div class="sc-h"><span class="material-symbols-outlined si">code</span> "GitHub": {</div>
+                        <div class="sc-b">
+                            <div><span class="jk">"username"</span>: <span class="js">"shuvam-bhatt"</span>,</div>
+                            <div><span class="jk">"profile"</span>: <span class="jn">"github.com/shuvam-bhatt"</span></div>
+                        </div>
+                        <div class="sc-f">}, <span class="text-blue click-hint">[ OPEN ↗ ]</span></div>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/shuvam-bhatt/" target="_blank" rel="noopener" class="stat-card clickable-card">
+                        <div class="sc-h"><span class="material-symbols-outlined si">badge</span> "LinkedIn": {</div>
+                        <div class="sc-b">
+                            <div><span class="jk">"network"</span>: <span class="js">"shuvam-bhatt"</span>,</div>
+                            <div><span class="jk">"status"</span>: <span class="jn-g">"Open to Opportunities"</span></div>
+                        </div>
+                        <div class="sc-f">}, <span class="text-blue click-hint">[ CONNECT ↗ ]</span></div>
+                    </a>
+
+                    <div class="stat-card">
+                        <div class="sc-h"><span class="material-symbols-outlined si">shield</span> "TryHackMe": {</div>
+                        <div class="sc-b">
+                            <div><span class="jk">"rank"</span>: <span class="js">"Top 1%"</span>,</div>
+                            <div><span class="jk">"badges"</span>: <span class="jn">14</span>,</div>
+                            <div><span class="jk">"focus"</span>: <span class="js">"Offensive & Defensive Security"</span></div>
+                        </div>
+                        <div class="sc-f">}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="sc-h"><span class="material-symbols-outlined si">terminal</span> "LeetCode": {</div>
+                        <div class="sc-b">
+                            <div><span class="jk">"solved"</span>: <span class="jn">200</span>,</div>
+                            <div><span class="jk">"easy"</span>: <span class="jn-g">95</span>,</div>
+                            <div><span class="jk">"medium"</span>: <span class="jn-y">85</span>,</div>
+                            <div><span class="jk">"hard"</span>: <span class="jn-r">20</span></div>
+                        </div>
+                        <div class="sc-f">}</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- contact & resume -->
+            <section class="sec" id="sec-contact">
+                <div class="prompt">
+                    <div class="pl-top"><span class="ku">┌──(</span><span class="kp">shuvam㉿kali</span><span class="ku">)-[</span><span class="kd">~/comms</span><span class="ku">]</span></div>
+                    <div class="pl-bot"><span class="ku">└─</span><span class="kp">$</span><span class="cmd" data-cmd="wget https://shuvam.io/Shuvam_Bhatt_CV.pdf -O /dev/stdout"></span></div>
+                </div>
+                <div class="fade-up">
+                    <div class="resume-bar">
+                        <a href="assets/Shuvam_Bhatt_CV.pdf" target="_blank" download="Shuvam_Bhatt_CV.pdf" class="resume-btn glitch-hover" id="resume-dl">
+                            [ 📄 DOWNLOAD_RESUME (PDF) ]
+                        </a>
+                        <span class="contact-direct text-grey">
+                            Direct: <a href="mailto:shuvambhattsb2021@gmail.com" class="text-green hover-underline">shuvambhattsb2021@gmail.com</a>
+                        </span>
+                    </div>
+
+                    <div class="contact-block">
+                        <div class="pl-bot" style="margin-bottom:.75rem"><span class="ku">└─</span><span class="kp">$</span><span class="cmd-text"> nc -nv shuvam.io 4444</span></div>
+                        <div class="nc-status">(CONNECTED) [shuvam.io] 4444 open</div>
+                        <div class="contact-box">
+                            <div class="cb-head flicker">Establish secure transmission stream? (Y/n)</div>
+                            <form id="contact-form" class="cform">
+                                <div class="cf-row"><label for="f-email" class="cf-label">sender_email:</label><input type="email" id="f-email" class="cf-input" placeholder="recruiter@company.com" required /></div>
+                                <div class="cf-row"><label for="f-msg" class="cf-label">payload_msg:</label><input type="text" id="f-msg" class="cf-input" placeholder="Enter transmission packet data..." required /></div>
+                                <button type="submit" class="send-btn" id="send-btn">[ TRANSMIT_PACKET ]</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- final prompt -->
+            <div class="final-prompt">
+                <div class="pl-top"><span class="ku">┌──(</span><span class="kp">shuvam㉿kali</span><span class="ku">)-[</span><span class="kd">~</span><span class="ku">]</span></div>
+                <div class="pl-bot"><span class="ku">└─</span><span class="kp">$</span><span class="blink-cursor"></span></div>
+            </div>
+
+        </div>
+        <!-- CRT overlay -->
+        <div class="crt" aria-hidden="true"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* ══════════════════════════════════════════════════════
+   SHUVAM_OS — Terminal Portfolio Script
+   Ghost_Architect | v5.1
+   ══════════════════════════════════════════════════════ */
+
+(function () {
+    'use strict';
+
+    // ─── Boot Sequence ────────────────────────────────
+    const bootScreen = document.getElementById('boot-screen');
+    const bootBar = document.getElementById('boot-progress');
+    const terminal = document.getElementById('terminal');
+
+    let bootProgress = 0;
+    const bootInterval = setInterval(() => {
+        bootProgress += Math.random() * 8 + 2;
+        if (bootProgress >= 100) bootProgress = 100;
+        bootBar.style.width = bootProgress + '%';
+        if (bootProgress >= 100) {
+            clearInterval(bootInterval);
+            setTimeout(() => {
+                bootScreen.classList.add('done');
+                terminal.classList.remove('hidden');
+                terminal.classList.add('visible');
+                setTimeout(() => {
+                    bootScreen.style.display = 'none';
+                    startTypingSequence();
+                }, 600);
+            }, 400);
+        }
+    }, 80);
+
+    // ─── Typing Animation ─────────────────────────────
+    function typeCommand(el) {
+        return new Promise((resolve) => {
+            const text = el.getAttribute('data-cmd');
+            if (!text) { resolve(); return; }
+            el.classList.add('typing');
+            let i = 0;
+            const speed = 35 + Math.random() * 25;
+            function tick() {
+                if (i <= text.length) {
+                    el.textContent = text.slice(0, i);
+                    // Grow width to fit
+                    el.style.maxWidth = (i * 0.65) + 'em';
+                    i++;
+                    setTimeout(tick, speed);
+                } else {
+                    el.classList.remove('typing');
+                    el.classList.add('done');
+                    el.style.maxWidth = 'none';
+                    resolve();
+                }
+            }
+            tick();
+        });
+    }
+
+    function showBlock(section) {
+        const blocks = section.querySelectorAll('.fade-up');
+        blocks.forEach((b) => b.classList.add('show'));
+    }
+
+    async function startTypingSequence() {
+        const sections = document.querySelectorAll('.sec');
+
+        for (const sec of sections) {
+            const cmd = sec.querySelector('.cmd');
+            await sleep(300);
+
+            if (cmd) await typeCommand(cmd);
+            await sleep(200);
+            showBlock(sec);
+            await sleep(600);
+        }
+    }
+
+    function sleep(ms) {
+        return new Promise((r) => setTimeout(r, ms));
+    }
+
+    // ─── Live Uptime Counter ──────────────────────────
+    const uptimeEl = document.getElementById('uptime');
+    if (uptimeEl) {
+        // Start from the initial value and count up
+        let baseHours = 14208;
+        let baseMins = 45;
+        setInterval(() => {
+            baseMins++;
+            if (baseMins >= 60) { baseMins = 0; baseHours++; }
+            uptimeEl.textContent =
+                baseHours.toLocaleString() + ' hours, ' + baseMins + ' mins';
+        }, 60000);
+    }
+
+    // ─── Contact Form ─────────────────────────────────
+    const contactForm = document.getElementById('contact-form');
+    const sendBtn = document.getElementById('send-btn');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            sendBtn.textContent = '[ PACKET_SENT ✓ ]';
+            sendBtn.classList.add('sent');
+
+            // Create output line after form
+            const output = document.createElement('div');
+            output.style.color = 'var(--green)';
+            output.style.marginTop = '0.75rem';
+            output.classList.add('flicker');
+            output.textContent = '[+] Connection established. Transmission received.';
+            contactForm.parentNode.appendChild(output);
+
+            // Reset after 4s
+            setTimeout(() => {
+                sendBtn.textContent = '[ SEND_PACKET ]';
+                sendBtn.classList.remove('sent');
+                output.remove();
+                contactForm.reset();
+            }, 4000);
+        });
+    }
+
+    // ─── Intersection Observer for re-visits ──────────
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const blocks = entry.target.querySelectorAll('.fade-up');
+                    blocks.forEach((b) => b.classList.add('show'));
+                }
+            });
+        },
+        { threshold: 0.1 }
+    );
+    document.querySelectorAll('.sec').forEach((s) => observer.observe(s));
+})();
