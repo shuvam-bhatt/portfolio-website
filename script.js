@@ -94,7 +94,6 @@
 
     if (contactForm) {
         contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
             const emailInput = document.getElementById('f-email').value;
             const msgInput = document.getElementById('f-msg').value;
 
@@ -104,6 +103,8 @@
             const existingMsg = contactForm.parentNode.querySelector('.transmission-status');
             if (existingMsg) existingMsg.remove();
 
+            // Try AJAX submission first
+            e.preventDefault();
             fetch('https://formsubmit.co/ajax/shuvambhattsb2021@gmail.com', {
                 method: 'POST',
                 headers: {
@@ -118,40 +119,33 @@
             })
             .then(response => response.json())
             .then(data => {
-                sendBtn.textContent = '[ TRANSMISSION_ACKNOWLEDGED ✓ ]';
-                sendBtn.classList.add('sent');
+                if (data.success === 'true' || data.success === true) {
+                    sendBtn.textContent = '[ TRANSMISSION_ACKNOWLEDGED ✓ ]';
+                    sendBtn.classList.add('sent');
 
-                const output = document.createElement('div');
-                output.className = 'transmission-status flicker';
-                output.style.color = 'var(--green)';
-                output.style.marginTop = '0.75rem';
-                output.style.fontSize = '0.85rem';
-                output.textContent = '[+] PACKET DELIVERED: Email routed directly to shuvambhattsb2021@gmail.com';
-                contactForm.parentNode.appendChild(output);
+                    const output = document.createElement('div');
+                    output.className = 'transmission-status flicker';
+                    output.style.color = 'var(--green)';
+                    output.style.marginTop = '0.75rem';
+                    output.style.fontSize = '0.85rem';
+                    output.textContent = '[+] PACKET DELIVERED: Email routed to shuvambhattsb2021@gmail.com';
+                    contactForm.parentNode.appendChild(output);
 
-                contactForm.reset();
-                setTimeout(() => {
-                    sendBtn.textContent = '[ TRANSMIT_PACKET ]';
-                    sendBtn.disabled = false;
-                    sendBtn.classList.remove('sent');
-                }, 5000);
+                    contactForm.reset();
+                    setTimeout(() => {
+                        sendBtn.textContent = '[ TRANSMIT_PACKET ]';
+                        sendBtn.disabled = false;
+                        sendBtn.classList.remove('sent');
+                    }, 5000);
+                } else {
+                    // Fallback to standard form post
+                    contactForm.submit();
+                }
             })
             .catch(error => {
-                console.error('FormSubmit Error:', error);
-                sendBtn.textContent = '[ TRANSMISSION_FAILED ✗ ]';
-                
-                const output = document.createElement('div');
-                output.className = 'transmission-status';
-                output.style.color = 'var(--red)';
-                output.style.marginTop = '0.75rem';
-                output.style.fontSize = '0.85rem';
-                output.innerHTML = '[!] Delivery network error. Direct email link: <a href="mailto:shuvambhattsb2021@gmail.com" style="color:var(--blue);text-decoration:underline;">shuvambhattsb2021@gmail.com</a>';
-                contactForm.parentNode.appendChild(output);
-
-                setTimeout(() => {
-                    sendBtn.textContent = '[ TRANSMIT_PACKET ]';
-                    sendBtn.disabled = false;
-                }, 5000);
+                console.warn('FormSubmit AJAX fallback:', error);
+                // Standard form submit fallback
+                contactForm.submit();
             });
         });
     }
