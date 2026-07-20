@@ -1,8 +1,3 @@
-/* ══════════════════════════════════════════════════════
-   SHUVAM_OS — Terminal Portfolio Script
-   Ghost_Architect | v5.1
-   ══════════════════════════════════════════════════════ */
-
 (function () {
     'use strict';
 
@@ -100,24 +95,64 @@
     if (contactForm) {
         contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            sendBtn.textContent = '[ PACKET_SENT ✓ ]';
-            sendBtn.classList.add('sent');
+            const emailInput = document.getElementById('f-email').value;
+            const msgInput = document.getElementById('f-msg').value;
 
-            // Create output line after form
-            const output = document.createElement('div');
-            output.style.color = 'var(--green)';
-            output.style.marginTop = '0.75rem';
-            output.classList.add('flicker');
-            output.textContent = '[+] Connection established. Transmission received.';
-            contactForm.parentNode.appendChild(output);
+            sendBtn.textContent = '[ TRANSMITTING_PACKET... ]';
+            sendBtn.disabled = true;
 
-            // Reset after 4s
-            setTimeout(() => {
-                sendBtn.textContent = '[ SEND_PACKET ]';
-                sendBtn.classList.remove('sent');
-                output.remove();
+            const existingMsg = contactForm.parentNode.querySelector('.transmission-status');
+            if (existingMsg) existingMsg.remove();
+
+            fetch('https://formsubmit.co/ajax/shuvambhattsb2021@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: emailInput,
+                    message: msgInput,
+                    _subject: 'New Portfolio Transmission from ' + emailInput
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                sendBtn.textContent = '[ TRANSMISSION_ACKNOWLEDGED ✓ ]';
+                sendBtn.classList.add('sent');
+
+                const output = document.createElement('div');
+                output.className = 'transmission-status flicker';
+                output.style.color = 'var(--green)';
+                output.style.marginTop = '0.75rem';
+                output.style.fontSize = '0.85rem';
+                output.textContent = '[+] PACKET DELIVERED: Email routed directly to shuvambhattsb2021@gmail.com';
+                contactForm.parentNode.appendChild(output);
+
                 contactForm.reset();
-            }, 4000);
+                setTimeout(() => {
+                    sendBtn.textContent = '[ TRANSMIT_PACKET ]';
+                    sendBtn.disabled = false;
+                    sendBtn.classList.remove('sent');
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('FormSubmit Error:', error);
+                sendBtn.textContent = '[ TRANSMISSION_FAILED ✗ ]';
+                
+                const output = document.createElement('div');
+                output.className = 'transmission-status';
+                output.style.color = 'var(--red)';
+                output.style.marginTop = '0.75rem';
+                output.style.fontSize = '0.85rem';
+                output.innerHTML = '[!] Delivery network error. Direct email link: <a href="mailto:shuvambhattsb2021@gmail.com" style="color:var(--blue);text-decoration:underline;">shuvambhattsb2021@gmail.com</a>';
+                contactForm.parentNode.appendChild(output);
+
+                setTimeout(() => {
+                    sendBtn.textContent = '[ TRANSMIT_PACKET ]';
+                    sendBtn.disabled = false;
+                }, 5000);
+            });
         });
     }
 
