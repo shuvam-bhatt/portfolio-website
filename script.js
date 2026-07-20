@@ -105,7 +105,7 @@
 
             // Try AJAX submission first
             e.preventDefault();
-            fetch('https://formsubmit.co/ajax/shuvambhattsb2021@gmail.com', {
+            fetch('https://formsubmit.co/ajax/aca4ad4d7cfcf75b22de232e2a2651ee', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
