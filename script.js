@@ -88,65 +88,74 @@
         }, 60000);
     }
 
-    // ─── Contact Form ─────────────────────────────────
+    // ─── Contact Form (Web3Forms) ───────────────────────
     const contactForm = document.getElementById('contact-form');
     const sendBtn = document.getElementById('send-btn');
 
     if (contactForm) {
         contactForm.addEventListener('submit', function (e) {
-            const emailInput = document.getElementById('f-email').value;
-            const msgInput = document.getElementById('f-msg').value;
+            e.preventDefault();
 
-            sendBtn.textContent = '[ TRANSMITTING_PACKET... ]';
+            sendBtn.textContent = '[ TRANSMITTING... ]';
             sendBtn.disabled = true;
 
             const existingMsg = contactForm.parentNode.querySelector('.transmission-status');
             if (existingMsg) existingMsg.remove();
 
-            // Try AJAX submission first
-            e.preventDefault();
-            fetch('https://formsubmit.co/ajax/shuvambhattsb2021@gmail.com', {
+            // Collect form data as JSON for Web3Forms
+            const formData = new FormData(contactForm);
+            const jsonData = {};
+            formData.forEach((value, key) => { jsonData[key] = value; });
+
+            fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify({
-                    email: emailInput,
-                    message: msgInput,
-                    _subject: 'New Portfolio Transmission from ' + emailInput
-                })
+                body: JSON.stringify(jsonData)
             })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success === 'true' || data.success === true) {
-                    sendBtn.textContent = '[ TRANSMISSION_ACKNOWLEDGED ✓ ]';
-                    sendBtn.classList.add('sent');
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        sendBtn.textContent = '[ TRANSMITTED ]';
+                        sendBtn.classList.add('sent');
+
+                        const output = document.createElement('div');
+                        output.className = 'transmission-status flicker';
+                        output.style.color = 'var(--green)';
+                        output.style.marginTop = '0.75rem';
+                        output.style.fontSize = '0.85rem';
+                        output.textContent = '[+] Transmission routed to inbox.';
+                        contactForm.parentNode.appendChild(output);
+
+                        contactForm.reset();
+                        setTimeout(() => {
+                            sendBtn.textContent = '[ TRANSMIT ]';
+                            sendBtn.disabled = false;
+                            sendBtn.classList.remove('sent');
+                        }, 5000);
+                    } else {
+                        throw new Error(data.message || 'Submission failed');
+                    }
+                })
+                .catch(error => {
+                    console.warn('Form submission error:', error);
+                    sendBtn.textContent = '[ FAILED ]';
 
                     const output = document.createElement('div');
-                    output.className = 'transmission-status flicker';
-                    output.style.color = 'var(--green)';
+                    output.className = 'transmission-status';
+                    output.style.color = 'var(--red)';
                     output.style.marginTop = '0.75rem';
                     output.style.fontSize = '0.85rem';
-                    output.textContent = '[+] PACKET DELIVERED: Email routed to shuvambhattsb2021@gmail.com';
+                    output.innerHTML = '[!] Delivery network error. Direct email link: <a href="mailto:shuvambhattsb2021@gmail.com" style="color:var(--blue);text-decoration:underline;">shuvambhattsb2021@gmail.com</a>';
                     contactForm.parentNode.appendChild(output);
 
-                    contactForm.reset();
                     setTimeout(() => {
-                        sendBtn.textContent = '[ TRANSMIT_PACKET ]';
+                        sendBtn.textContent = '[ TRANSMIT ]';
                         sendBtn.disabled = false;
-                        sendBtn.classList.remove('sent');
                     }, 5000);
-                } else {
-                    // Fallback to standard form post
-                    contactForm.submit();
-                }
-            })
-            .catch(error => {
-                console.warn('FormSubmit AJAX fallback:', error);
-                // Standard form submit fallback
-                contactForm.submit();
-            });
+                });
         });
     }
 
